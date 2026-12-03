@@ -1,9 +1,34 @@
+  // Carrusel del hero: fundido cada 4 s, pausa con mouse/toque, sin rotación si el usuario pide reducir movimiento
   const hero = document.querySelector('[data-hero]');
-  const slides = ['/images/hero.jpg','/images/corporativo.jpg','/images/mesas.jpg','/images/luces.jpg','/images/techo-luces.jpg','/images/estructura.jpg'];
-  let slide = 0;
-  function showSlide(index){slide=index; if(hero) hero.style.backgroundImage=`linear-gradient(90deg,#031126e9,#03112690 55%,#03112625),url('${slides[index]}')`; document.querySelectorAll('[data-slide]').forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));}
-  document.querySelectorAll('[data-slide]').forEach((dot)=>dot.addEventListener('click',()=>showSlide(Number(dot.dataset.slide))));
-  setInterval(()=>showSlide((slide+1)%slides.length),5000);
+  const heroSlides = [...document.querySelectorAll('[data-hero-slide]')];
+  const heroDots = [...document.querySelectorAll('[data-slide]')];
+  const HERO_INTERVAL = 4000;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let slide = 0, heroTimer = null, heroPaused = false, showToken = 0;
+  function loadSlide(index){const img=heroSlides[index]; if(!img) return Promise.resolve(); if(!img.getAttribute('src')&&img.dataset.src) img.src=img.dataset.src; return img.decode?img.decode().catch(()=>{}):Promise.resolve();}
+  async function showSlide(index){
+    if(index===slide) return;
+    const token=++showToken;
+    await loadSlide(index); // no hacer el fundido hasta que la foto esté lista (evita el blanco)
+    if(token!==showToken) return;
+    slide=index;
+    heroSlides.forEach((img,i)=>img.classList.toggle('is-active',i===index));
+    heroDots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));
+    loadSlide((index+1)%heroSlides.length); // precargar la siguiente
+  }
+  function stopHero(){clearInterval(heroTimer); heroTimer=null;}
+  function startHero(){stopHero(); if(reduceMotion.matches||heroPaused||heroSlides.length<2) return; heroTimer=setInterval(()=>showSlide((slide+1)%heroSlides.length),HERO_INTERVAL);}
+  function pauseHero(){heroPaused=true; stopHero();}
+  function resumeHero(){heroPaused=false; startHero();}
+  heroDots.forEach(dot=>dot.addEventListener('click',()=>{showSlide(Number(dot.dataset.slide)); startHero();}));
+  hero?.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pauseHero();});
+  hero?.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')resumeHero();});
+  hero?.addEventListener('touchstart',pauseHero,{passive:true});
+  hero?.addEventListener('touchend',resumeHero,{passive:true});
+  hero?.addEventListener('touchcancel',resumeHero,{passive:true});
+  reduceMotion.addEventListener?.('change',startHero);
+  loadSlide(1);
+  startHero();
 
   const eventSelect=document.querySelector('[data-event-select]');
   document.querySelectorAll('[data-event]').forEach(link=>link.addEventListener('click',()=>{if(eventSelect) eventSelect.value=link.dataset.event||'';}));

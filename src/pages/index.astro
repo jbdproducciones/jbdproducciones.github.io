@@ -3,7 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import { getCountries, getCountryCallingCode } from 'libphonenumber-js/min';
 const eventTypes = ['Matrimonios', 'Corporativos', 'Particulares', 'Juveniles', 'Otro'];
-const photos = ['/images/hero.jpg','/images/corporativo.jpg','/images/mesas.jpg','/images/luces.jpg','/images/techo-luces.jpg','/images/estructura.jpg'];
+// Carrusel del hero: orden alternado por tipo de evento; pos = encuadre (object-position) de cada foto
+const heroSlides = [
+  { src: '/images/carrusel/01-matrimonio.webp', pos: '50% 45%' },
+  { src: '/images/carrusel/02-corporativo.webp', pos: '50% 40%' },
+  { src: '/images/carrusel/03-particular.webp', pos: '45% 60%' },
+  { src: '/images/carrusel/04-juvenil.webp', pos: '50% 55%' },
+  { src: '/images/carrusel/05-matrimonio.webp', pos: '50% 45%' },
+  { src: '/images/carrusel/06-particular.webp', pos: '55% 40%' },
+];
 // Galería: una carpeta de fotos por pestaña, en el mismo orden que eventTypes (public/images/galeria/<slug>-NN.webp y <slug>-NN-thumb.webp)
 const gallery = [
   { slug: 'matrimonios', count: 10, alt: 'Matrimonio producido por JBD Producciones' },
@@ -17,12 +25,15 @@ const countryCodes = [...new Set(getCountries().map(country => getCountryCalling
   <Header />
   <main>
     <section class="hero" id="inicio" data-hero>
+      <div class="hero-slides" aria-hidden="true">{heroSlides.map((s,i)=>i===0
+        ? <img class="is-active" data-hero-slide src={s.src} style={`object-position:${s.pos}`} alt="" width="900" height="600" fetchpriority="high" decoding="async" />
+        : <img data-hero-slide data-src={s.src} style={`object-position:${s.pos}`} alt="" width="900" height="600" decoding="async" />)}</div>
       <div class="hero-content page-width">
         <p class="eyebrow" data-i18n="heroEyebrow">Diseño, creación y producción de tu evento · Perú</p>
         <h1 data-i18n="heroTitle">Disfruta de la experiencia.</h1>
         <p class="hero-subtitle" data-i18n="heroSubtitle">Nosotros nos encargamos.</p>
         <div class="actions"><a class="button button-light" href="#cotiza" data-i18n="quoteUs">Cotiza con nosotros ↗</a><a class="button button-outline" href="#eventos" data-i18n="viewExperiences">Ver experiencias ↓</a></div>
-        <div class="hero-bottom"><p class="hero-types" data-i18n="heroTypes">Matrimonios · Corporativos · Particulares · Juveniles</p><div class="hero-dots" aria-label="Carrusel de fotografías">{photos.map((_,i)=><button type="button" data-slide={i} aria-label={`Fotografía ${i+1}`} aria-pressed={i===0}></button>)}</div></div>
+        <div class="hero-bottom"><p class="hero-types" data-i18n="heroTypes">Matrimonios · Corporativos · Particulares · Juveniles</p><div class="hero-dots" aria-label="Carrusel de fotografías">{heroSlides.map((_,i)=><button type="button" data-slide={i} aria-label={`Fotografía ${i+1}`} aria-pressed={i===0}></button>)}</div></div>
       </div>
     </section>
     <div class="promise" data-i18n="promise">Producción integral de principio a fin</div>
