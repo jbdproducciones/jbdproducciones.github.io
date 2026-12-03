@@ -4,6 +4,13 @@ import Header from '../components/Header.astro';
 import { getCountries, getCountryCallingCode } from 'libphonenumber-js/min';
 const eventTypes = ['Matrimonios', 'Corporativos', 'Particulares', 'Juveniles', 'Otro'];
 const photos = ['/images/hero.jpg','/images/corporativo.jpg','/images/mesas.jpg','/images/luces.jpg','/images/techo-luces.jpg','/images/estructura.jpg'];
+// Galería: una carpeta de fotos por pestaña, en el mismo orden que eventTypes (public/images/galeria/<slug>-NN.webp y <slug>-NN-thumb.webp)
+const gallery = [
+  { slug: 'matrimonios', count: 10, alt: 'Matrimonio producido por JBD Producciones' },
+  { slug: 'corporativos', count: 10, alt: 'Evento corporativo producido por JBD Producciones' },
+  { slug: 'particulares', count: 10, alt: 'Evento particular producido por JBD Producciones' },
+  { slug: 'juveniles', count: 10, alt: 'Evento juvenil producido por JBD Producciones' },
+];
 const countryCodes = [...new Set(getCountries().map(country => getCountryCallingCode(country)))].sort((a,b) => Number(a)-Number(b));
 ---
 <BaseLayout title="JBD Producciones | Diseño y producción de eventos" description="Diseño, creación y producción integral de eventos en Perú.">
@@ -40,7 +47,7 @@ const countryCodes = [...new Set(getCountries().map(country => getCountryCalling
     <section class="section gallery" id="galeria"><div class="page-width">
       <p class="eyebrow dark" data-i18n="gallery">Galería</p><h2 data-i18n="galleryTitle">Explora nuestros eventos.</h2>
       <div class="gallery-tabs">{eventTypes.slice(0,4).map((event,i)=><button type="button" data-gallery-tab={i} aria-pressed={i===0}>{event}</button>)}</div>
-      <div class="gallery-grid">{[0,1,2,3,4,5,0,2,3,4].map((photoIndex,i)=><button type="button" class="gallery-photo" data-gallery-photo={i} style={`background-image:url('${photos[photoIndex]}')`} aria-label={`Ampliar fotografía ${i+1}`}></button>)}</div>
+      {gallery.map((group,gi)=><div class="gallery-grid" data-gallery-panel={gi} hidden={gi!==0}>{Array.from({length:group.count},(_,i)=>{const n=String(i+1).padStart(2,'0'); return <button type="button" class="gallery-photo" data-gallery-photo data-full={`/images/galeria/${group.slug}-${n}.webp`} aria-label={`Ampliar fotografía ${i+1}`}><img src={`/images/galeria/${group.slug}-${n}-thumb.webp`} alt={group.alt} width="600" height="400" loading="lazy" decoding="async" /></button>;})}</div>)}
     </div></section>
 
     <section class="section catalogs" id="catalogos"><div class="page-width">

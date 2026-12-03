@@ -12,8 +12,11 @@
 .gallery-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
 .gallery-tabs button{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
 .gallery-tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
-.gallery-photo{border:0;border-radius:12px;background-position:center;background-size:cover;cursor:zoom-in}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;grid-auto-flow:dense;gap:12px}
+.gallery-grid[hidden]{display:none}
+.gallery-photo{padding:0;overflow:hidden;border:0;border-radius:12px;background:#e9edf3;cursor:zoom-in}
+.gallery-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.gallery-photo:hover img,.gallery-photo:focus-visible img{transform:scale(1.03)}
 .gallery-photo:nth-child(1),.gallery-photo:nth-child(6){grid-column:span 2}
 .catalogs{background:var(--light)}
 .catalog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}

@@ -14,9 +14,9 @@
 
   const lightbox=document.querySelector('[data-lightbox]');
   const lightboxImage=document.querySelector('[data-lightbox-image]');
-  document.querySelectorAll('[data-gallery-photo]').forEach(photo=>photo.addEventListener('click',()=>{if(lightboxImage) lightboxImage.src=getComputedStyle(photo).backgroundImage.slice(5,-2); lightbox?.showModal();}));
+  document.querySelectorAll('[data-gallery-photo]').forEach(photo=>photo.addEventListener('click',()=>{if(lightboxImage){lightboxImage.src=photo.dataset.full||''; lightboxImage.alt=photo.querySelector('img')?.alt||'';} lightbox?.showModal();}));
   document.querySelector('[data-lightbox-close]')?.addEventListener('click',()=>lightbox?.close());
-  document.querySelectorAll('[data-gallery-tab]').forEach(tab=>tab.addEventListener('click',()=>{const group=Number(tab.dataset.galleryTab||0); document.querySelectorAll('[data-gallery-tab]').forEach(item=>item.setAttribute('aria-pressed',String(item===tab))); document.querySelectorAll('[data-gallery-photo]').forEach((photo,index)=>{photo.style.backgroundImage=`url('${slides[(index+group)%slides.length]}')`;});}));
+  document.querySelectorAll('[data-gallery-tab]').forEach(tab=>tab.addEventListener('click',()=>{const group=tab.dataset.galleryTab||'0'; document.querySelectorAll('[data-gallery-tab]').forEach(item=>item.setAttribute('aria-pressed',String(item===tab))); document.querySelectorAll('[data-gallery-panel]').forEach(panel=>{panel.hidden=panel.dataset.galleryPanel!==group;});}));
 
 
   const translations={
