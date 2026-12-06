@@ -29,6 +29,11 @@
 .catalog-grid img{width:100%;height:220px;object-fit:cover;display:block}
 .catalog-grid h3,.catalog-grid a{margin-left:22px;margin-right:22px}
 .catalog-grid h3{margin-top:22px;font-size:24px}.catalog-grid a{font-size:14px}
+.catalog-grid article{position:relative}
+.catalog-grid a[target="_blank"]::after{content:"";position:absolute;inset:0;border-radius:14px}
+.catalog-grid article:has(a[target="_blank"]){cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.catalog-grid article:has(a[target="_blank"]):hover{transform:translateY(-3px);box-shadow:0 10px 28px #07142618}
+.catalog-grid a[target="_blank"]:focus-visible::after{outline:2px solid var(--blue);outline-offset:3px}
 .lightbox{width:min(1000px,92vw);padding:0;border:0;border-radius:14px;background:#071426;box-shadow:0 24px 80px #0008}
 .lightbox::backdrop{background:#020a16dd}.lightbox img{display:block;width:100%;max-height:86vh;object-fit:contain}.lightbox button{position:absolute;right:14px;top:10px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:28px;cursor:pointer}
 .social a{width:38px;height:38px;display:grid;place-items:center;border:1px solid #bcc8d7;border-radius:8px}.social svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}.social svg .dot,.social svg path{fill:currentColor;stroke:none}
